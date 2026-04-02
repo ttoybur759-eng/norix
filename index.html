@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নির্বাচনী ব্যানার মেকার</title>
+    <style>
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        /* ব্যানার ক্যানভাস স্টাইল */
+        .banner-container {
+            width: 400px;
+            background: white;
+            border: 5px solid #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-top {
+            background: linear-gradient(to right, green, red, green);
+            height: 10px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+        }
+
+        .leader-photos {
+            width: 120px;
+            height: auto;
+        }
+
+        .candidate-photo-box {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .candidate-photo-box img {
+            width: 200px;
+            height: 220px;
+            border-radius: 5px;
+            object-fit: cover;
+            border: 2px solid #ddd;
+        }
+
+        .text-center {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .seat-info {
+            background: red;
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .vote-symbol {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .symbol-img {
+            width: 80px;
+        }
+
+        .footer-box {
+            background: #a51d21;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .footer-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* ইনপুট ফর্ম স্টাইল */
+        .form-container {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner-container" id="banner">
+        <div class="header-top"></div>
+        
+        <div class="top-section">
+            <div style="font-size: 12px; color: green;">।। বিসমিল্লাহির রহমানির রাহিম ।।</div>
+        </div>
+
+        <div class="candidate-photo-box">
+            <img id="preview-img" src="https://via.placeholder.com/200x220?text=Photo" alt="Candidate">
+        </div>
+
+        <div class="text-center">
+            <div style="color: blue; font-weight: bold; font-size: 18px;">বিএনপি মনোনীত</div>
+            <div class="seat-info" id="display-seat">টাঙ্গাইল-০৭</div>
+            <div style="font-size: 14px; font-weight: bold; color: #333;">মির্জাপুর আসনে</div>
+            <div style="background: #a51d21; color: white; padding: 3px; margin-top: 5px;">
+                <span id="display-candidate">আবুল কালাম আজাদ সিদ্দিকী</span>-কে
+            </div>
+        </div>
+
+        <div class="vote-symbol">
+            <div style="color: red; font-size: 30px; font-weight: bold; line-height: 1;">ধানের<br>শীষে</div>
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/02/Bangladesh_Nationalist_Party_logo.svg/1200px-Bangladesh_Nationalist_Party_logo.svg.png" class="symbol-img" alt="Symbol">
+            <div style="color: green; font-size: 30px; font-weight: bold; line-height: 1;">ভোট<br>দিন</div>
+        </div>
+
+        <div class="footer-box">
+            <div class="footer-name" id="display-sender">আন্দুর রহিম</div>
+            <div style="font-size: 12px;" id="display-desig">সাধারণ সম্পাদক পদপ্রার্থী, বহুরিয়া ইউনিয়ন যুবদল।</div>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <h3>ব্যানার তথ্য পরিবর্তন করুন</h3>
+        <input type="text" id="input-seat" placeholder="আসন (উদা: টাঙ্গাইল-০৭)" onkeyup="updateBanner()">
+        <input type="text" id="input-candidate" placeholder="প্রার্থীর নাম" onkeyup="updateBanner()">
+        <input type="text" id="input-sender" placeholder="আপনার নাম" onkeyup="updateBanner()">
+        <input type="text" id="input-desig" placeholder="আপনার পদবী" onkeyup="updateBanner()">
+        <label>প্রার্থীর ছবি আপলোড করুন:</label>
+        <input type="file" accept="image/*" onchange="loadFile(event)">
+    </div>
+
+    <script>
+        // টেক্সট আপডেট করার ফাংশন
+        function updateBanner() {
+            document.getElementById('display-seat').innerText = document.getElementById('input-seat').value || "টাঙ্গাইল-০৭";
+            document.getElementById('display-candidate').innerText = document.getElementById('input-candidate').value || "আবুল কালাম Azad";
+            document.getElementById('display-sender').innerText = document.getElementById('input-sender').value || "আপনার নাম";
+            document.getElementById('display-desig').innerText = document.getElementById('input-desig').value || "আপনার পদবী";
+        }
+
+        // ছবি লোড করার ফাংশন
+        var loadFile = function(event) {
+            var output = document.getElementById('preview-img');
+            output.src = URL.createObjectURL(event.target.files[0]);
+            output.onload = function() {
+                URL.revokeObjectURL(output.src) 
+            }
+        };
+    </script>
+
+</body>
+</html>
